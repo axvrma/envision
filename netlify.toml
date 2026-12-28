@@ -49,3 +49,6 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache, no-store, must-revalidate"
+
+[context.production.environment]
+  VITE_GA_MEASUREMENT_ID = "G-YBVZRBN27S"

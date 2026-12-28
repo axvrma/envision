@@ -1,3 +1,4 @@
+import { startLandingAnalytics } from "./landingAnalytics";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "motion/react";
@@ -10,3 +11,7 @@ createRoot(document.getElementById("root")!).render(
     </MotionConfig>
   </React.StrictMode>,
 );
+
+if (import.meta.env.PROD) {
+  startLandingAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID);
+}
