@@ -85,4 +85,12 @@ WebXR camera pixels are not exposed through the current integration. If an engin
 
 Netlify remains a single static `dist/` deployment using the existing `netlify.toml`. Set `SITE_URL` to the final origin if it differs from Netlify's `URL`. The build preserves all four routes, hashed assets, AR-scoped service worker, headers and the legacy root-worker retirement script. This implementation does not push, deploy, or modify remote infrastructure.
 
-Application source retains its existing ISC package license metadata. Inter and IBM Plex Mono notices are in `website/public/licenses/`. The 8th Wall engine license is separate and visibly linked in AR credits and Technology.
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). Copyright 2022-2026 [Abhishek Verma](https://axvrma.com).
+
+You are welcome to use, change and share this code. If you redistribute it or something built from it, keep the license and the attribution in [NOTICE](NOTICE), and state what you changed. Suggested credit:
+
+> Based on [Envision](https://github.com/axvrma/envision) by [Abhishek Verma](https://axvrma.com)
+
+Inter and IBM Plex Mono notices are in `website/public/licenses/`. The 8th Wall engine is not covered: its license is separate and linked in AR credits and Technology.

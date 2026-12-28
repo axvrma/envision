@@ -19,8 +19,8 @@
     "test:e2e": "playwright test",
     "measure:performance": "node scripts/measure-performance.mjs"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Abhishek Verma (https://axvrma.com)",
+  "license": "Apache-2.0",
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@fontsource/inter": "^5.2.0",
