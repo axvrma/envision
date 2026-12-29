@@ -235,3 +235,30 @@ test("a stopped camera-frame stream produces a visible failure notification", as
   );
   await expect(page.locator("#exit-btn")).toBeHidden();
 });
+test("AR header keeps its layout after XRExtras injects its global styles", async ({
+  page,
+}) => {
+  await launchMockAR(page);
+  await expect(page.locator("#tracking-label")).toHaveText("TARGET READY");
+  // Global rules that @8thwall/xrextras@1.0.0 appends to the document at load.
+  await page.addStyleTag({
+    content:
+      "* { font-family: inherit; box-sizing: inherit; } .icon-button { padding: 4vmin; }",
+  });
+  for (const width of [320, 360, 393, 440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const id of ["#settings-btn", "#exit-btn"]) {
+      const box = (await page.locator(id).boundingBox())!;
+      expect(box.width).toBe(44);
+      expect(box.height).toBe(44);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+    const brand = (await page.locator(".ar-brand").boundingBox())!;
+    const count = (await page.locator(".count-badge").boundingBox())!;
+    expect(brand.x + brand.width).toBeLessThanOrEqual(count.x);
+    expect(count.height).toBeLessThan(44);
+    const header = (await page.locator(".ar-header").boundingBox())!;
+    const badge = (await page.locator("#tracking-badge").boundingBox())!;
+    expect(header.y + header.height).toBeLessThanOrEqual(badge.y);
+  }
+});

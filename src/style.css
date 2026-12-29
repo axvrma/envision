@@ -1,5 +1,8 @@
 @import "../shared/theme.css";
 @import "../shared/ui/sheets.css";
+/* XRExtras injects `* { box-sizing: inherit }` after this sheet when AR starts.
+   Setting it on html keeps border-box as the inherited value. */
+html,
 * {
   box-sizing: border-box;
 }
@@ -114,10 +117,12 @@ h2 {
 }
 .session-meta {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 10px;
 }
 .count-badge {
+  white-space: nowrap;
   font: 10px var(--mono);
   color: #e2d9f5;
   background: #100e1fcf;
@@ -125,7 +130,8 @@ h2 {
   padding: 10px;
   border-radius: 30px;
 }
-.icon-button {
+/* Scoped to outrank the global .icon-button padding injected by XRExtras. */
+.session-meta .icon-button {
   font-size: 24px;
   width: 44px;
   padding: 0;
@@ -582,6 +588,20 @@ body:not(.is-active) #selection-controls {
   }
   #library-sheet {
     width: 620px;
+  }
+}
+@media (max-width: 480px) {
+  .ar-brand > small {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .ar-header,
+  .session-meta {
+    gap: 6px;
+  }
+  .ar-brand > span {
+    font-size: 21px;
   }
 }
 @media (max-height: 720px) {
