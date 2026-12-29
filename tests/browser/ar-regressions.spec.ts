@@ -107,6 +107,10 @@ test("a runtime failure replaces an open sheet with a visible notification and e
   await page
     .getByRole("button", { name: "Scene actions and settings" })
     .click();
+  // The settings sheet can open before the mocked engine has registered its modules.
+  await page.waitForFunction(() =>
+    (window as any).__modules?.some((module: any) => module.onException),
+  );
   await page.evaluate(() => {
     (window as any).__modules
       .find((module: any) => module.onException)
